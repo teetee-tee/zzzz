@@ -1,0 +1,23 @@
+node_modules/
+.DS_Store
+*.log
+
+# env
+.env*
+!.env.example
+
+# Python venv
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Node
+.node_modules/
+plugins/**/package-lock.json
+
+# AI 스킬 셋
+msw-ai-coding-plugins-official-main/
+
+# Local settings
+*.local.json

@@ -1,0 +1,12 @@
+.vscode/
+*.log
+*.tmp
+node_modules/
+.DS_Store
+.env
+__pycache__/
+*.user
+*.suo
+.idea/
+build/
+/dist/

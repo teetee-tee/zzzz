@@ -1,0 +1,19 @@
+@Component
+@ExecSpace("ClientOnly")
+script KarinaNPC extends Component
+
+	method void OnBeginPlay()
+		log("[KarinaNPC] OnBeginPlay ready")
+	end
+
+	@ExecSpace("ClientOnly")
+	@EventSender("Self")
+	handler HandleTouchEvent(TouchEvent event)
+		if _InputService:IsPointerOverUI() then
+			return
+		end
+		log("[KarinaNPC] TouchEvent")
+		_MoeStoryDialogueManager:OpenKarinaIntro()
+	end
+
+end

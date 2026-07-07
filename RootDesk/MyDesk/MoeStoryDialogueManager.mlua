@@ -1,0 +1,67 @@
+@Logic
+@ExecSpace("ClientOnly")
+script MoeStoryDialogueManager extends Logic
+
+	property Entity dialogueRoot = "b4ad88a2-1e31-429c-b21f-7d9b31e3da1b"
+	property TextComponent nameText = "516eaeb3-7a8b-4b93-a00b-6c00eeb703f0"
+	property TextComponent bodyText = "7b6aafdb-a965-4332-9b7c-f713657ec185"
+	property ButtonComponent btnClose = "74478100-5b5f-4729-862a-457a6a9c514a"
+
+	property any closeHandler = nil
+
+	method void OnBeginPlay()
+		log("[MoeStoryDialogueManager] OnBeginPlay")
+		if self.dialogueRoot ~= nil then
+			self.dialogueRoot.Enable = false
+		end
+		self:WireCloseButton()
+	end
+
+	method void WireCloseButton()
+		if self.btnClose == nil then
+			log("[MoeStoryDialogueManager] btnClose nil")
+			return
+		end
+		if self.closeHandler ~= nil then
+			self.btnClose.Entity:DisconnectEvent(ButtonClickEvent, self.closeHandler)
+		end
+		self.closeHandler = self.btnClose.Entity:ConnectEvent(ButtonClickEvent, function()
+			self:CloseDialogue()
+		end)
+	end
+
+	method void OpenKarinaIntro()
+		log("[MoeStoryDialogueManager] OpenKarinaIntro")
+		self:OpenDialogue("카리나", "히...! 저한테 말 거는 건가요...?")
+	end
+
+	method void OpenDialogue(string speakerName, string body)
+		if self.dialogueRoot == nil then
+			log("[MoeStoryDialogueManager] dialogueRoot nil")
+			return
+		end
+		if self.nameText ~= nil then
+			self.nameText.Text = speakerName
+		end
+		if self.bodyText ~= nil then
+			self.bodyText.Text = body
+		end
+		self.dialogueRoot.Enable = true
+		log("[MoeStoryDialogueManager] dialogue opened: " .. speakerName)
+	end
+
+	method void CloseDialogue()
+		if self.dialogueRoot ~= nil then
+			self.dialogueRoot.Enable = false
+		end
+		log("[MoeStoryDialogueManager] dialogue closed")
+	end
+
+	method void OnEndPlay()
+		if self.closeHandler ~= nil and self.btnClose ~= nil then
+			self.btnClose.Entity:DisconnectEvent(ButtonClickEvent, self.closeHandler)
+			self.closeHandler = nil
+		end
+	end
+
+end
